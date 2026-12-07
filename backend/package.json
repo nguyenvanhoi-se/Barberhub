@@ -1,0 +1,28 @@
+{
+  "name": "barberhub-api",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seeders/demo.js",
+    "create-admin": "node seeders/admin.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.20.0",
+    "cloudinary": "^2.8.0",
+    "multer": "^2.0.2",
+    "bcrypt": "^6.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.6.1",
+    "cors": "^2.8.5",
+    "helmet": "^8.1.0",
+    "express-rate-limit": "^8.1.0",
+    "file-type": "^21.0.0"
+  }
+}
