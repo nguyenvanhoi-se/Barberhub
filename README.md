@@ -81,18 +81,21 @@ Một lượt demo có thể bắt đầu bằng khách đăng ký và tạo l�
 
 ## Tự triển khai trên Render
 
-Đưa mã nguồn và hai `package-lock.json` lên GitHub. Đặt secret trong dashboard Render. Dùng database tách riêng cho môi trường demo và môi trường vận hành.
+Đưa mã nguồn lên GitHub, gồm `package.json` ở gốc và hai `package-lock.json`. Trong Render, tạo một **Web Service** từ repo. Dịch vụ này vừa phục vụ frontend React, vừa phục vụ API qua `/api` trên cùng tên miền. [Render Web Services](https://render.com/docs/web-services)
 
-| Thiết lập | Backend Web Service | Frontend Static Site |
-| --- | --- | --- |
-| Root Directory | `backend` | `frontend` |
-| Build Command | `npm ci` | `npm ci && npm run build` |
-| Start Command | `npm start` | — |
-| Publish Directory | — | `dist` |
-| Health Check Path | `/api/health` | — |
+| Thiết lập | Giá trị |
+| --- | --- |
+| Runtime | Node |
+| Branch | `main` |
+| Root Directory | Để trống (thư mục gốc repo) |
+| Build Command | `npm run build` |
+| Start Command | `npm start` |
+| Health Check Path | `/api/health` |
 
-- Backend dùng `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` (origin HTTPS của website) và ba biến Cloudinary. API lắng nghe `0.0.0.0` theo `PORT` Render cung cấp. Cấp quyền mạng Atlas cho dịch vụ backend. [Render Web Services](https://render.com/docs/web-services)
-- Frontend đặt `VITE_API_URL=https://<backend>.onrender.com/api` trước khi build. Tạo quy tắc **Rewrite** từ `/*` tới `/index.html` để tải lại được các đường dẫn React Router. [Render Static Site rewrites](https://render.com/docs/redirects-rewrites)
-- Sau khi deploy, kiểm tra `/api/health`, đăng nhập, tải lại một URL con, tải ảnh Cloudinary, đặt lịch và thử quy trình thanh toán thủ công. Chạy Seeder thủ công trên database demo khi cần.
+- Trong **Environment**, đặt `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` và các biến Cloudinary. `JWT_EXPIRES_IN` mặc định là `1d`. Dịch vụ dùng `PORT` và URL do Render cung cấp. `CLIENT_URL` là tùy chọn khi dùng tên miền riêng hoặc cần cho phép origin bổ sung. [Biến mặc định của Render](https://render.com/docs/environment-variables)
+- Thêm dải IP outbound của Web Service vào **Atlas → Network Access**. Giữ `MONGODB_URI` trỏ tới đúng database đã tạo tài khoản admin. Tách database demo khỏi database vận hành. [Dải IP outbound của Render](https://render.com/docs/outbound-ip-addresses)
+- Mở URL Web Service để vào giao diện. Kiểm tra `/api/health` trả về `{"status":"ok"}` và tải lại trực tiếp `/dang-nhap`. Express có sẵn đường dẫn dự phòng cho React Router. Bản build Render gọi API qua đường dẫn tương đối `/api`.
+
+Bạn có thể thử bản gộp trên máy bằng `npm run build` rồi `npm start` từ thư mục gốc. Lệnh start đọc `backend/.env` và phục vụ giao diện tại cổng backend, mặc định là `5000`.
 
 Ảnh mẫu minh họa theo giấy phép Unsplash. Logo, banner và ảnh mẫu tóc có thể được thay bằng ảnh do quản trị viên tải lên. [André Reis](https://unsplash.com/photos/a-man-getting-a-haircut-at-a-barber-shop-z0Cyh9nGLFY) · [Langanis Studio](https://unsplash.com/photos/textured-fade-haircut-on-person-nahzpyAy-hw) · [Chris Knight](https://unsplash.com/photos/person-trimming-mans-hair-vI3m5UnZ0aQ) · [César Badilla Miranda](https://unsplash.com/photos/a-man-getting-his-hair-cut-at-a-barber-shop-t34TLxxmwws)

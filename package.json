@@ -1,0 +1,11 @@
+{
+  "name": "barberhub",
+  "private": true,
+  "engines": {
+    "node": ">=22.12 <25"
+  },
+  "scripts": {
+    "build": "npm ci --prefix backend && npm ci --prefix frontend --include=dev && npm run build --prefix frontend -- --mode render",
+    "start": "npm start --prefix backend -- --serve-frontend"
+  }
+}

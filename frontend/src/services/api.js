@@ -8,9 +8,8 @@ export function storeToken(token) {
   else localStorage.removeItem(tokenKey);
 }
 
-export const api = axios.create({
-  baseURL: (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, ''), timeout: 20000
-});
+const apiUrl = import.meta.env.MODE === 'render' ? '/api' : import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+export const api = axios.create({ baseURL: apiUrl.replace(/\/$/, ''), timeout: 20000 });
 api.interceptors.request.use(config => {
   const token = storedToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
